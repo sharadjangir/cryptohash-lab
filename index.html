@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CryptoHash Lab</title>
+  <meta name="description" content="A cryptographic hash learning tool" />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="container">
+    <div class="main-card">
+      <!-- Header -->
+      <div class="header">
+        <button class="lamp-toggle" id="themeToggle" title="Toggle Dark Mode">
+          <div class="lamp-wire"></div>
+          <div class="lamp-bulb" id="lampBulb"></div>
+        </button>
+        <h1 class="title">🔐 CryptoHash Lab</h1>
+        <p class="subtitle">Text → Algorithm → Secure Hash</p>
+      </div>
+      <!-- Flow Section -->
+      <div class="flow-section">
+        <!-- Input Card -->
+        <div class="flow-card input-card">
+          <div class="flow-card-header">INPUT</div>
+          <div class="flow-card-body">
+            <textarea id="inputText" placeholder="Enter text here..." rows="3"></textarea>
+            <span class="char-count"><span id="charCount">0</span> characters</span>
+          </div>
+        </div>
+        <div class="arrow">→</div>
+        <!-- Algorithm Card -->
+        <div class="flow-card algo-card">
+          <div class="flow-card-header">Select Algorithm</div>
+          <div class="flow-card-body">
+            <select id="algoSelect">
+              <option value="">Select Algorithm</option>
+              <option value="MD5">MD5</option>
+              <option value="SHA-1">SHA-1</option>
+              <option value="SHA-256">SHA-256</option>
+            </select>
+          </div>
+        </div>
+        <div class="arrow">→</div>
+        <!-- Output Card -->
+        <div class="flow-card output-card" id="generateCard">
+          <div class="flow-card-header clickable" id="generateTitle">Generate Hash</div>
+          <div class="flow-card-body">
+            <div class="hash-display" id="hashDisplay">
+              <span class="dash-block">----</span>
+              <span class="dash-block">----</span>
+              <span class="dash-block">----</span>
+              <span class="dash-block">----</span>
+            </div>
+            <p class="hash-hint" id="hashHint">Hash will appear here</p>
+            <button class="copy-btn hidden" id="copyBtn">
+              <span id="copyIcon">📋</span> <span id="copyText">Copy</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Stats Section -->
+      <div class="stats-section">
+        <div class="stat-card">
+          <span class="stat-value" id="statBits">0</span>
+          <span class="stat-label">Bits</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="statHex">0</span>
+          <span class="stat-label">Hex Chars</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="statBytes">0</span>
+          <span class="stat-label">Bytes</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="statInput">0</span>
+          <span class="stat-label">Input Chars</span>
+        </div>
+      </div>
+      <!-- Binary Section -->
+      <div class="binary-section" id="binarySection">
+        <h3 class="binary-title">Binary Representation:</h3>
+        <div class="binary-content" id="binaryContent">
+          Binary representation will appear here after text input.
+        </div>
+      </div>
+      <!-- Explanation Section -->
+      <div class="explanation-section hidden" id="explanationSection">
+        <button class="accordion-toggle" id="accordionToggle">
+          <span>View Algorithm Explanation</span>
+          <span class="accordion-icon" id="accordionIcon">▼</span>
+        </button>
+        <div class="accordion-body" id="accordionBody">
+          <div id="explanationContent"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
